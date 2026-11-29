@@ -63,7 +63,7 @@ def reml_solve(y, K, X=None):
                 lam=lam, Hinv=Hinv, resid=resid)
 
 
-class GBLUP(BaseEstimator, RegressorMixin):
+class GBLUP(RegressorMixin, BaseEstimator):
     """Genomic BLUP regressor.
 
     Fits GBLUP on a 0/1/2 marker matrix, estimating variance components by REML.

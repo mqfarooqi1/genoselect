@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from sklearn.base import clone
+from sklearn.base import clone, is_regressor
 
 import genoselect as gs
 
@@ -79,6 +79,11 @@ def test_qc_and_impute(pop):
     out, keep = gs.qc_markers(g, maf=0.05, max_missing=0.1)
     assert not np.isnan(out).any()
     assert int(keep.sum()) == out.shape[1]
+
+
+@pytest.mark.parametrize("model", ["gblup", "ensemble"])
+def test_sklearn_recognises_regressors(model):
+    assert is_regressor(gs.make_model(model))
 
 
 def test_sklearn_clone():
