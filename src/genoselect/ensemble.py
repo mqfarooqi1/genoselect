@@ -11,7 +11,7 @@ __all__ = ["StackedEnsemble"]
 _DEFAULT_BASE = ("gblup", "elastic_net", "random_forest", "gradient_boosting")
 
 
-class StackedEnsemble(BaseEstimator, RegressorMixin):
+class StackedEnsemble(RegressorMixin, BaseEstimator):
     """Super-learner that combines base models with non-negative weights.
 
     Out-of-fold predictions from an inner cross-validation are stacked, and the
